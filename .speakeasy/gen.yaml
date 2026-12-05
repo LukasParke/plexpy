@@ -15,6 +15,7 @@ generation:
     sharedErrorComponentsApr2025: false
     sharedNestedComponentsJan2026: false
     nameOverrideFeb2026: false
+    openSingleValueEnumsOct2026: false
   auth:
     oAuth2ClientCredentialsEnabled: true
     oAuth2PasswordEnabled: false
@@ -29,7 +30,7 @@ generation:
     generateNewTests: false
     skipResponseBodyAssertions: false
 python:
-  version: 0.36.3
+  version: 0.36.4
   additionalDependencies:
     dev: {}
     main: {}
@@ -80,6 +81,7 @@ python:
   methodArguments: require-security-and-request
   methodTimeoutArgument: timeout-ms
   methodTimeoutUnits: milliseconds
+  modelSerializationMethods: false
   moduleName: ""
   multipartArrayFormat: legacy
   optionalDependencies: {}
@@ -87,6 +89,7 @@ python:
   packageManager: poetry
   packageName: plex-api-client
   preApplyUnionDiscriminators: false
+  preserveUnknownFields: false
   projectUrls: {}
   pytestFilterWarnings: []
   pytestTimeout: 0

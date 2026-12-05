@@ -1301,6 +1301,7 @@ def main():
         token="<YOUR_API_KEY_HERE>",
     ) as plex_api:
         # Rest of application here...
+        pass
 
 
 # Or when using async:
@@ -1321,6 +1322,7 @@ async def amain():
         token="<YOUR_API_KEY_HERE>",
     ) as plex_api:
         # Rest of application here...
+        pass
 ```
 <!-- End Resource Management [resource-management] -->
 

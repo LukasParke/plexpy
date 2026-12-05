@@ -6,7 +6,13 @@ from plex_api_client.models.components import (
     accepts as components_accepts,
     mediacontainerwithsettings as components_mediacontainerwithsettings,
 )
-from plex_api_client.types import BaseModel, UNSET_SENTINEL
+from plex_api_client.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from plex_api_client.types.basemodel import current_filtered_dump
 from plex_api_client.utils import (
     FieldMetadata,
     HeaderMetadata,
@@ -122,6 +128,9 @@ class GetSectionPreferencesGlobals(BaseModel):
     r"""The marketplace on which the client application is distributed"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -138,11 +147,15 @@ class GetSectionPreferencesGlobals(BaseModel):
                 "Marketplace",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -272,6 +285,9 @@ class GetSectionPreferencesRequest(BaseModel):
     r"""The identifier of the metadata agent to use"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -289,11 +305,15 @@ class GetSectionPreferencesRequest(BaseModel):
                 "agent",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -332,13 +352,20 @@ class GetSectionPreferencesResponse(BaseModel):
     r"""OK"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["MediaContainerWithSettings"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

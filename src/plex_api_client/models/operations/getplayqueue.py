@@ -7,7 +7,13 @@ from plex_api_client.models.components import (
     boolint as components_boolint,
     playqueueresponse as components_playqueueresponse,
 )
-from plex_api_client.types import BaseModel, UNSET_SENTINEL
+from plex_api_client.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from plex_api_client.types.basemodel import current_filtered_dump
 from plex_api_client.utils import (
     FieldMetadata,
     HeaderMetadata,
@@ -123,6 +129,9 @@ class GetPlayQueueGlobals(BaseModel):
     r"""The marketplace on which the client application is distributed"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -139,11 +148,15 @@ class GetPlayQueueGlobals(BaseModel):
                 "Marketplace",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -307,6 +320,9 @@ class GetPlayQueueRequest(BaseModel):
     r"""Whether to include the items after the center (if 0, center is not included either), defaults to 1."""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -328,11 +344,15 @@ class GetPlayQueueRequest(BaseModel):
                 "includeAfter",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -369,13 +389,20 @@ class GetPlayQueueResponse(BaseModel):
     r"""The play queue"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["PlayQueueResponse"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:

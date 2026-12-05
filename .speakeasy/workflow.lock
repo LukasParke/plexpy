@@ -1,4 +1,4 @@
-speakeasyVersion: 1.802.0
+speakeasyVersion: 1.813.4
 sources:
     my-source:
         sourceNamespace: my-source
@@ -8,8 +8,8 @@ sources:
             - latest
     plexapi:
         sourceNamespace: plexapi
-        sourceRevisionDigest: sha256:819d362ea57eb3823f76d78e46d32cec8a343015acfe36d1592b8bfe41bb3a2d
-        sourceBlobDigest: sha256:a2a17e7db80eaf2c62ab19629b757626014a7dc3e1fde72efbe6f420ec48d6b3
+        sourceRevisionDigest: sha256:1394243d34818d135407fddf6eb1de24e16e17ab182abc47f698c991c6929df9
+        sourceBlobDigest: sha256:4e67db0a974d44e29f5377a89fd898900946ee5a04a714533216ed79769ae56c
         tags:
             - latest
             - 1.1.1
@@ -17,10 +17,10 @@ targets:
     plexpy:
         source: plexapi
         sourceNamespace: plexapi
-        sourceRevisionDigest: sha256:819d362ea57eb3823f76d78e46d32cec8a343015acfe36d1592b8bfe41bb3a2d
-        sourceBlobDigest: sha256:a2a17e7db80eaf2c62ab19629b757626014a7dc3e1fde72efbe6f420ec48d6b3
+        sourceRevisionDigest: sha256:1394243d34818d135407fddf6eb1de24e16e17ab182abc47f698c991c6929df9
+        sourceBlobDigest: sha256:4e67db0a974d44e29f5377a89fd898900946ee5a04a714533216ed79769ae56c
         codeSamplesNamespace: code-samples-python-plexpy
-        codeSamplesRevisionDigest: sha256:7f915c18ebd1d901be0e6c4a43b45b8caf16465c5f09efc3f4ef847842643116
+        codeSamplesRevisionDigest: sha256:2fe247a36c532f3c595ba0377acce92ca6beede5a2d2467db551af7c29cf9b5f
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: latest

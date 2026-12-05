@@ -1289,3 +1289,13 @@ Based on:
 - [python v0.36.3] .
 ### Releases
 - [PyPI v0.36.3] https://pypi.org/project/plex-api-client/0.36.3 - .
+
+## 2026-12-05 04:48:57
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v0.36.4] .
+### Releases
+- [PyPI v0.36.4] https://pypi.org/project/plex-api-client/0.36.4 - .

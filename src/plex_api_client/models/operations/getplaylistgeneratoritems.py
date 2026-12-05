@@ -11,7 +11,13 @@ from plex_api_client.models.components import (
     sort as components_sort,
     tag as components_tag,
 )
-from plex_api_client.types import BaseModel, UNSET_SENTINEL
+from plex_api_client.types import (
+    BaseModel,
+    UNSET_SENTINEL,
+    current_exclude_none,
+    serialize_with_info,
+)
+from plex_api_client.types.basemodel import current_filtered_dump
 from plex_api_client.utils import FieldMetadata, HeaderMetadata, PathParamMetadata
 import pydantic
 from pydantic import ConfigDict, model_serializer
@@ -122,6 +128,9 @@ class GetPlaylistGeneratorItemsGlobals(BaseModel):
     r"""The marketplace on which the client application is distributed"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -138,11 +147,15 @@ class GetPlaylistGeneratorItemsGlobals(BaseModel):
                 "Marketplace",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -273,6 +286,9 @@ class GetPlaylistGeneratorItemsRequest(BaseModel):
     r"""The marketplace on which the client application is distributed"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -289,11 +305,15 @@ class GetPlaylistGeneratorItemsRequest(BaseModel):
                 "Marketplace",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -319,6 +339,11 @@ class GetPlaylistGeneratorItemsSkipChildren2(str, Enum):
 
 
 class GetPlaylistGeneratorItemsSkipParent2(str, Enum):
+    ZERO = "0"
+    ONE = "1"
+
+
+class GetPlaylistGeneratorItemsUseOriginalTitle2(str, Enum):
     ZERO = "0"
     ONE = "1"
 
@@ -349,6 +374,20 @@ GetPlaylistGeneratorItemsSkipParent = TypeAliasType(
     Union[bool, GetPlaylistGeneratorItemsSkipParent2],
 )
 r"""When present on an episode or track item, indicates parent should be skipped in favor of grandparent (show)."""
+
+
+GetPlaylistGeneratorItemsUseOriginalTitleTypedDict = TypeAliasType(
+    "GetPlaylistGeneratorItemsUseOriginalTitleTypedDict",
+    Union[bool, GetPlaylistGeneratorItemsUseOriginalTitle2],
+)
+r"""Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true)."""
+
+
+GetPlaylistGeneratorItemsUseOriginalTitle = TypeAliasType(
+    "GetPlaylistGeneratorItemsUseOriginalTitle",
+    Union[bool, GetPlaylistGeneratorItemsUseOriginalTitle2],
+)
+r"""Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true)."""
 
 
 class ProcessingState(str, Enum):
@@ -536,8 +575,8 @@ class GetPlaylistGeneratorItemsMetadataTypedDict(TypedDict):
     r"""Whene present, this is the string used for sorting the item. It's usually the title with any leading articles removed (e.g. “Simpsons”)."""
     updated_at: NotRequired[int]
     r"""In units of seconds since the epoch, returns the time at which the item was last changed (e.g. had its metadata updated)."""
-    use_original_title: NotRequired[bool]
-    r"""Whether to display the original title."""
+    use_original_title: NotRequired[GetPlaylistGeneratorItemsUseOriginalTitleTypedDict]
+    r"""Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true)."""
     user_rating: NotRequired[float]
     r"""When the user has rated an item, this contains the user rating"""
     view_count: NotRequired[int]
@@ -872,9 +911,10 @@ class GetPlaylistGeneratorItemsMetadata(BaseModel):
     r"""In units of seconds since the epoch, returns the time at which the item was last changed (e.g. had its metadata updated)."""
 
     use_original_title: Annotated[
-        Optional[bool], pydantic.Field(alias="useOriginalTitle")
+        Optional[GetPlaylistGeneratorItemsUseOriginalTitle],
+        pydantic.Field(alias="useOriginalTitle"),
     ] = None
-    r"""Whether to display the original title."""
+    r"""Whether to display the original title. Plex may return a boolean or the string '0' (false) or '1' (true)."""
 
     user_rating: Annotated[Optional[float], pydantic.Field(alias="userRating")] = None
     r"""When the user has rated an item, this contains the user rating"""
@@ -916,6 +956,9 @@ class GetPlaylistGeneratorItemsMetadata(BaseModel):
         self.__pydantic_extra__ = value  # pyright: ignore[reportIncompatibleVariableOverride]
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(
             [
@@ -1006,11 +1049,15 @@ class GetPlaylistGeneratorItemsMetadata(BaseModel):
                 "processingStateContext",
             ]
         )
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
             serialized.pop(k, serialized.pop(n, None))
 
@@ -1059,13 +1106,20 @@ class GetPlaylistGeneratorItemsMediaContainer(BaseModel):
     ] = None
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["identifier", "offset", "size", "totalSize", "Metadata"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1090,13 +1144,20 @@ class GetPlaylistGeneratorItemsResponseBody(BaseModel):
     ] = None
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["MediaContainer"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
@@ -1131,13 +1192,20 @@ class GetPlaylistGeneratorItemsResponse(BaseModel):
     r"""OK"""
 
     @model_serializer(mode="wrap")
+    def _serialize_model_with_info(self, handler, info):
+        return serialize_with_info(self.serialize_model, handler, info)
+
     def serialize_model(self, handler):
         optional_fields = set(["object"])
+        exclude_none = current_exclude_none()
+        skip_filtered = exclude_none is False or current_filtered_dump()
         serialized = handler(self)
         m = {}
 
         for n, f in type(self).model_fields.items():
-            k = f.alias or n
+            k = f.alias if f.alias is not None else n
+            if k not in serialized and n not in serialized and skip_filtered:
+                continue
             val = serialized.get(k, serialized.get(n))
 
             if val != UNSET_SENTINEL:
